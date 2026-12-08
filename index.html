@@ -4,8 +4,12 @@
 <title>Nirvaana 2026–27 Flip Book</title>
 <meta property="og:title" content="Nirvaana – Annual Magazine 2026–27">
 <meta property="og:description" content="College of Veterinary Science, Proddatur · Sri Venkateswara Veterinary University. Flip through the 14th College Day magazine.">
-<meta property="og:image" content="thumb.jpg">
+<meta property="og:image" content="https://vetkart.github.io/nirvaana-2026/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://vetkart.github.io/nirvaana-2026/">
 <meta property="og:type" content="book">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="p001.jpg">
 <meta name="description" content="Nirvaana annual magazine 2026–27, CVSc Proddatur"><meta name="x" content="A page-turning flip book of an annual college magazine of 98 pages. Readers turn pages with a curl animation, jump to a page, zoom into a page to read small text and go fullscreen. Two-page spread on wide screens and single pages on phones, on a dark backdrop.">
 <style>
@@ -71,11 +75,12 @@ body{margin:0;background:radial-gradient(ellipse at 50% 45%,#34302b 0%,var(--bg)
 @keyframes goA{from{opacity:0}to{opacity:1}}
 .tagline{position:absolute;left:0;right:0;bottom:-58px;text-align:center;color:#d9b45a;font:600 13px Lora,Georgia,serif;letter-spacing:5px;opacity:0}
 #intro.play .tagline{animation:goA 1s ease 1.6s forwards}
+.vwrap{position:absolute;top:0;z-index:3;pointer-events:none;transition:opacity .7s,transform 1.5s cubic-bezier(.6,.05,.25,1)}
 .cvid{position:absolute;top:-.5%;left:10%;width:80%;height:101%;object-fit:fill;transition:opacity .7s;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .ib{display:flex;gap:10px;margin-top:28px}.ib .go{margin-top:0}#snd{background:#2c2925;color:var(--ink);border:1px solid #4a443c}
 #intro.opening .ib{opacity:0;transition:opacity .4s}
 </style>
-<div id="intro"><div class="scene" id="scene"><div class="bk" id="bk"><div class="under" id="under"></div><div class="edges"></div><div class="cv"><div class="fr" id="fr"><video class="cvid" id="cvid" muted playsinline preload="auto" src="cover.mp4"></video></div><div class="bkf" id="bkf"></div></div></div></div><div class="ib"><button class="go" id="snd">Sound on</button><button class="go" id="go">Open the book</button></div></div>
+<div id="intro"><div class="scene" id="scene"><div class="vwrap" id="vwrap"><video class="cvid" id="cvid" muted playsinline webkit-playsinline autoplay preload="auto" poster="p001.jpg" src="cover.mp4"></video></div><div class="bk" id="bk"><div class="under" id="under"></div><div class="edges"></div><div class="cv"><div class="fr" id="fr"></div><div class="bkf" id="bkf"></div></div></div></div><div class="ib"><button class="go" id="snd">Sound on</button><button class="go" id="go">Open the book</button></div></div>
 <header class="top"><h1><span>Nirvaana</span> · Annual Magazine 2026–27</h1><div class="hint">Drag a corner, click the page edges or use ← → keys</div></header>
 <style>
 .stage{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:14px 10px;position:relative}
@@ -159,7 +164,7 @@ const runIntro=()=>{
   scene.style.width=(two?pw*2:pw)+'px';scene.style.height=ph+'px';
   bk.style.width=pw+'px';bk.style.height=ph+'px';
   bk.classList.remove('open');bk.style.transition='none';
-  bk.style.transform='translateX('+(two?pw/2:0)+'px) scale(.92)';
+  bk.style.transform='translateX('+(two?pw/2:0)+'px) scale(.92)';const vw=document.getElementById('vwrap');vw.style.width=pw+'px';vw.style.height=ph+'px';vw.style.transformOrigin='50% 50%';vw.style.transform=bk.style.transform;vw.style.opacity=1;
   document.getElementById('fr').style.backgroundImage='url("'+src(0)+'")';
   document.getElementById('bkf').style.backgroundImage='url("'+src(1)+'")';
   document.getElementById('under').style.backgroundImage='url("'+src(2)+'")';
@@ -170,7 +175,7 @@ const runIntro=()=>{
     bk.style.transform='translateX('+(two?pw:0)+'px) scale(1)';
     setTimeout(()=>bk.classList.add('open'),350);
     setTimeout(()=>{try{pf.turnToPage(1)}catch(e){};cur=1;near(1);show();intro.classList.add('gone');setTimeout(()=>intro.style.display='none',650)},2500);};
-  const start=()=>{if(started)return;started=true;vid.style.opacity=0;setTimeout(()=>{try{vid.pause()}catch(e){}},700);setTimeout(open,650)};
+  const start=()=>{if(started)return;started=true;vid.style.opacity=0;document.getElementById('vwrap').style.opacity=0;setTimeout(()=>{try{vid.pause()}catch(e){}},700);setTimeout(open,650)};
   document.getElementById('go').onclick=start;
   document.getElementById('snd').onclick=e=>{e.stopPropagation();vid.muted=!vid.muted;e.target.textContent=vid.muted?'Sound on':'Sound off';if(vid.paused)vid.play().catch(()=>{})};
   intro.onclick=e=>{if(e.target===intro||scene.contains(e.target))start()};
